@@ -1,0 +1,204 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nationalism in Europe – MCQ Quiz | Ojas Mishra</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --secondary: #9333ea;
+      --bg: #0f172a;
+      --card: #111827;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #22d3ee;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, var(--bg), #020617);
+      color: var(--text);
+    }
+
+    header {
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      color: var(--muted);
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 1rem;
+    }
+
+    .quiz-card {
+      background: linear-gradient(180deg, var(--card), #020617);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .question {
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .options label {
+      display: block;
+      background: #020617;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      margin-bottom: 0.6rem;
+      cursor: pointer;
+      border: 1px solid #1f2933;
+      transition: all 0.2s ease;
+    }
+
+    .options label:hover {
+      border-color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    .options input {
+      margin-right: 0.5rem;
+    }
+
+    button {
+      width: 100%;
+      padding: 1rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: white;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+
+    button:hover { opacity: 0.9; }
+
+    .result {
+      text-align: center;
+      font-size: 1.2rem;
+      margin-top: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Nationalism in Europe – MCQ Quiz</h1>
+  <p>Class 10 History | Chapter 1 | Created by Ojas Mishra</p>
+</header>
+
+<div class="container">
+  <div id="progress" style="margin-bottom:1rem;">Progress: <span id="progressText">0%</span></div>
+  <div id="timer" style="margin-bottom:1rem;font-weight:600;">Time Left: 10:00</div>
+  <div id="quiz"></div>
+</div>
+
+<div class="container">
+  <button onclick="submitQuiz()">Submit Quiz</button>
+  <div class="result" id="result"></div>
+</div>
+
+<footer>
+  <p>Contact: <a href="mailto:soloworrior859@gmail.com">soloworrior859@gmail.com</a></p>
+  <p>© Ojas Mishra</p>
+</footer>
+
+<script>
+const questions = [
+  {q:"The idea of the nation-state in Europe emerged after which event?", o:["Congress of Vienna","French Revolution","Unification of Germany","Treaty of Frankfurt"], a:1},
+  {q:"Which principle did the French Revolution NOT promote?", o:["Liberty","Equality","Fraternity","Absolutism"], a:3},
+  {q:"The Civil Code of 1804 was also known as:", o:["Metternich Code","Napoleonic Code","Frankfurt Code","Vienna Code"], a:1},
+  {q:"Who hosted the Congress of Vienna?", o:["France","Britain","Austria","Prussia"], a:2},
+  {q:"Who founded Young Italy?", o:["Garibaldi","Cavour","Mazzini","Bismarck"], a:2},
+  {q:"The Frankfurt Parliament met in:", o:["1830","1848","1859","1871"], a:1},
+  {q:"Why did the Frankfurt Parliament fail?", o:["Lack of money","Opposition from women","Refusal of Prussian King","Foreign invasion"], a:2},
+  {q:"Chief architect of German unification:", o:["Kaiser William I","Bismarck","Metternich","Napoleon III"], a:1},
+  {q:"German unification completed in:", o:["1866","1870","1871","1875"], a:2},
+  {q:"Hotbed of nationalism in Europe:", o:["France","Italy","Balkans","Germany"], a:2}
+];
+
+const quizDiv = document.getElementById("quiz");
+const progressText = document.getElementById("progressText");
+const timerEl = document.getElementById("timer");
+
+let time = 600;
+let timer = setInterval(() => {
+  time--;
+  let m = Math.floor(time / 60);
+  let s = time % 60;
+  timerEl.innerText = `Time Left: ${m}:${s.toString().padStart(2,'0')}`;
+  if (time <= 0) {
+    clearInterval(timer);
+    submitQuiz();
+  }
+}, 1000);
+
+questions.forEach((item, index) => {
+  const card = document.createElement("div");
+  card.className = "quiz-card";
+  card.innerHTML = `<div class='question'>${index+1}. ${item.q}</div>`;
+  
+  const options = document.createElement("div");
+  options.className = "options";
+
+  item.o.forEach((opt, i) => {
+    const label = document.createElement("label");
+    label.innerHTML = `<input type="radio" name="q${index}" value="${i}"> ${opt}`;
+    options.appendChild(label);
+  });
+
+  card.appendChild(options);
+  quizDiv.appendChild(card);
+});
+
+function submitQuiz() {
+  let score = 0;
+  questions.forEach((q, i) => {
+    const selected = document.querySelector(`input[name=q${i}]:checked`);
+    if (selected && Number(selected.value) === q.a) score++;
+  });
+
+  document.getElementById("result").innerHTML =
+    `You scored <b>${score}</b> out of <b>${questions.length}</b><br><br>
+     <a href="mailto:soloworrior859@gmail.com?subject=Quiz Result&body=Score: ${score}/${questions.length}">
+     Email Result</a>`;
+}
+</script>
+</body>
+</html>
